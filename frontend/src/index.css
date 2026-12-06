@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+:root {
+  --theme-alabaster: #FFFCF7;
+  --theme-ivory: #FFF7EB;
+  --theme-ivory-deep: #F6EAD8;
+  --theme-surface: #FFFFFF;
+  --theme-ruby: #9E1B24;
+  --theme-ruby-dark: #7A1219;
+  --theme-crimson: #B83232;
+  --theme-saffron: #F28C28;
+  --theme-saffron-hover: #DC7818;
+  --theme-gold: #D5A642;
+  --theme-amber-glow: #FFD166;
+  --theme-ink: #1F1614;
+  --theme-ink-muted: #5C4B45;
+  --theme-nav-bg: rgba(158, 27, 36, 0.9);
+  --theme-nav-border: rgba(255, 255, 255, 0.22);
+}
+
+[data-theme="cosmic"] {
+  --theme-alabaster: #12060A;
+  --theme-ivory: #1B0910;
+  --theme-ivory-deep: #280E17;
+  --theme-surface: #17080D;
+  --theme-ruby: #FFD166;
+  --theme-ruby-dark: #0D0407;
+  --theme-crimson: #FFB347;
+  --theme-saffron: #F28C28;
+  --theme-saffron-hover: #FFA64D;
+  --theme-gold: #D5A642;
+  --theme-amber-glow: #FFD166;
+  --theme-ink: #FDF4E7;
+  --theme-ink-muted: #D5BFB5;
+  --theme-nav-bg: rgba(18, 6, 10, 0.88);
+  --theme-nav-border: rgba(255, 209, 102, 0.25);
+}
+
+@theme inline {
+  --color-alabaster: var(--theme-alabaster);
+  --color-ivory: var(--theme-ivory);
+  --color-ivory-deep: var(--theme-ivory-deep);
+  --color-surface: var(--theme-surface);
+  --color-ruby: var(--theme-ruby);
+  --color-ruby-dark: var(--theme-ruby-dark);
+  --color-crimson: var(--theme-crimson);
+  --color-saffron: var(--theme-saffron);
+  --color-saffron-hover: var(--theme-saffron-hover);
+  --color-gold: var(--theme-gold);
+  --color-amber-glow: var(--theme-amber-glow);
+  --color-ink: var(--theme-ink);
+  --color-ink-muted: var(--theme-ink-muted);
+
+  /* Typography */
+  --font-sans: "Outfit", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-brush: "Kaushan Script", cursive;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--theme-alabaster);
+    color: var(--theme-ink);
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+  }
+}
+
+.font-display {
+  font-family: var(--font-sans);
+}
+
+.font-brush {
+  font-family: var(--font-brush);
+}
+
+/* Glassmorphic Ribbon Navbar */
+.glass-ribbon-royal {
+  background: var(--theme-nav-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom: 1px solid var(--theme-nav-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 30px rgba(0, 0, 0, 0.22);
+}
+
+/* Expanding centered nav underline on hover */
+.nav-link-hover {
+  position: relative;
+}
+
+.nav-link-hover::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #FFD166;
+  border-radius: 9999px;
+  transform: translateX(-50%);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-hover:hover::after {
+  width: 72%;
+}
+
+/* Lenis smooth scrolling setup */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Continuous noticeable Ken Burns Zoom + Pan */
+@keyframes ken-burns-pan {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.13) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes hero-slide-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.98);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes hero-badge-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slide-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-ken-burns-pan {
+  animation: ken-burns-pan 5.5s ease-out forwards;
+  will-change: transform;
+}
+
+.animate-hero-slide-up {
+  opacity: 0;
+  animation: hero-slide-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+.animate-hero-badge {
+  opacity: 0;
+  animation: hero-badge-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-progress {
+  transform-origin: left center;
+  animation: slide-progress 4.5s linear forwards;
+}
+
+.animate-zodiac-spin {
+  animation: slow-spin 90s linear infinite;
+}
+
+/* Frosted Glass Card — adapts automatically between Bright & Cosmic themes */
+.glass-card-bright {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 248, 239, 0.62) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    0 12px 36px -10px rgba(158, 27, 36, 0.12),
+    0 4px 16px -4px rgba(213, 166, 66, 0.18);
+}
+
+.glass-card-bright:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 246, 234, 0.76) 100%
+  );
+  border-color: rgba(242, 140, 40, 0.55);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 1),
+    0 24px 48px -12px rgba(158, 27, 36, 0.18),
+    0 10px 24px -6px rgba(242, 140, 40, 0.22);
+}
+
+[data-theme="cosmic"] .glass-card-bright {
+  background: linear-gradient(
+    145deg,
+    rgba(42, 16, 24, 0.82) 0%,
+    rgba(24, 8, 13, 0.72) 100%
+  );
+  border: 1px solid rgba(255, 209, 102, 0.26);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 209, 102, 0.15),
+    0 14px 36px -10px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="cosmic"] .glass-card-bright:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(56, 21, 32, 0.9) 0%,
+    rgba(30, 10, 16, 0.84) 100%
+  );
+  border-color: rgba(242, 140, 40, 0.65);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 209, 102, 0.28),
+    0 22px 48px -12px rgba(242, 140, 40, 0.22);
+}
+
+/* Deep Royal Cosmic Glass Card (for alternating Theme 2 sections even in Bright mode) */
+.glass-card-cosmic {
+  background: linear-gradient(
+    145deg,
+    rgba(45, 15, 24, 0.78) 0%,
+    rgba(24, 7, 12, 0.72) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 209, 102, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 209, 102, 0.18),
+    0 16px 38px -10px rgba(0, 0, 0, 0.5);
+}
+
+.glass-card-cosmic:hover {
+  border-color: rgba(242, 140, 40, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 209, 102, 0.35),
+    0 22px 48px -12px rgba(242, 140, 40, 0.25);
+}
+
+.glass-sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.52) 48%,
+    rgba(255, 240, 210, 0.28) 54%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .glass-sheen {
+  transform: translateX(120%);
+}
+
+/* Smooth Infinite Right-to-Left Testimonial Marquee */
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 36s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee-rtl {
+  animation-play-state: paused;
+}
